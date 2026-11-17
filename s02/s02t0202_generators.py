@@ -63,5 +63,5 @@ my_iterator = my_generator()
 # print(next(my_iterator)) # iprime 4
 
 # los iteradores se puede iterar con un for
-for value in my_interator:
+for value in my_iterator:
     print(value)
