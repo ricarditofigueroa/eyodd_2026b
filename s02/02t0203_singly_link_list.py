@@ -7,28 +7,69 @@ class SinglyLinkedList:
     # constructor
     def __init__(self):
         self.head = None
+        self.tail = None
+        self.size = 0
 
     # metodo de insercion
     def append(self, data):
         new_node = Node(data)
 
-        # si la lista esta vacia
-        # apuntamos el head al nuevo nodo
-        # que se creo
-        if not self.head:
-            self.head = new_node
-            return
+        #"si hay un Tail, em nuevo nodo"
+        #para 
+        if self.tail:
+            self.tail.next = new_node
+            self.tail = new_node
 
-        # si la lista no esta vacia, hay
-        # que recorrer el nodo hasta el final
-        # estableciendo el nodo actual
-        current_node = self.head
+        # si no hay tail
+        else:
+            self.tail = new_node
+            self.head = new_node  
+        # se incrementa size en 1
+        self.size += 1
 
-        while current_node.next:
-            current_node = current_node.next
 
-        # que hacemos ahora
-        current_node.next = new_node
+     
+# insertando en posicion intermedia
+#[A-->B-->C]
+#[1 2 3]
+#size= 3
+def append_at_location(self, data, index):
+    if index < 1 or index > self.size + 1:
+        raise IndexError(f"Indice {index} fuera de rango")
+
+    #Crar yn nuevo nodo
+    new_node = Node(data)
+
+    # insertar al inicio
+    if index == 1:
+        new_node.next = self.head
+        self.head = new_node
+        if self.tail == None:
+            self.tail = new_node
+            # incremento en 1 al tamaño
+            self.size += 1
+    # creando variable de control
+    # para las inserciones intermedios
+    current = self.head
+    prev = None
+    position = 1
+
+
+    # traversal (recorrido)
+    while current is not None and position < index:
+        prev = current
+        current = current.next
+        position += 1
+    
+    # llega a la possicion
+    # estoy al final?
+    if current is None:
+        prev.next = new_node
+        self.tail = new_node
+        self.size += 1
+        return
+    # si llegamos a una posicion intermedia
+    # pendiente            
 
 
 # 1 creo una funcion principal
