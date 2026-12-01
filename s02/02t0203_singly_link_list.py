@@ -43,6 +43,8 @@ class SinglyLinkedList:
     # [1  2  3]
     # size = 3
     def append_at_location(self, data, index):
+
+        # validar indice
         if index < 1 or index > self.size + 1:
             raise IndexError(f"Indice {index} fuera de rango")
 
@@ -86,6 +88,51 @@ class SinglyLinkedList:
         prev.next = new_node
         self.size += 1
 
+    # borrando el primer elemento de la lista
+    def delete_first(self):
+        # esta lista vacia?
+        if self.head is None:
+            print("lista vacia, no se puede eliminar nodo")
+            return None
+
+        deleted_data = self.head.data
+        self.head = self.head.next
+
+        # quedo la lista vacia ahora?
+        if self.head is None:
+            self.tail = None
+
+        # actualizo propiedad de size
+        self.size -= 1
+
+        # retornamos el dato del nodo que quitamos
+        return deleted_data
+
+# borrando el ultimo elemento de la lista 
+def delete_last(self):
+    # si la lista esta vacia, no se puede borrar
+    if self.tail is None:
+        print("lista vacia no puede eleminar ultimo nodo")
+        return None
+    # si la lista tiene solo un elemto
+    if self.head.next is None:
+        deleted_data = self.tail.data
+        self.head = None
+        self.tail = None
+        self.size -= 1
+        return deleted_data 
+    # cuando la lista tiene mas de un nodo
+    current = self.head
+    # cuando la list tiene mas de un nodo
+    while current.next.next:
+        current = current.next
+    delete_data = current.next.data  
+    current.next = None
+    self.tail = current
+    self.size -= 1
+    return delete_data
+
+
     # imprimir lista
     def print_list(self):
         current = self.head
@@ -126,6 +173,14 @@ def main():
             print(f"👌 se encuentra en la lista: {found_value}")
         else:
             print(f"😒 elemento no encontrado: {data}")
+
+    # borrando el primer nodo de la lista
+    print("\n--- eliminando primer nodo ---")
+
+    deleted_data = my_list.delete_first()
+    print(f"Elemento eliminado: {deleted_data}")
+
+    my_list.print_list()
 
 
 # evaluo el valor de __name__
